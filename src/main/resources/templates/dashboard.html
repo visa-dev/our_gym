@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head th:replace="header :: headerFragment">
+    <title>Our Gym | Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- ================= TOP NAVBAR ================= -->
+    <nav th:replace="navbar :: navbarFragment"></nav>
+
+    <!-- ================= SIDEBAR ================= -->
+    <div th:replace="navbar :: sidebarFragment"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <div class="main-content">
+        <div class="container-fluid mt-5 pt-4">
+            
+            <!-- Welcome Header -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h2 class="text-primary fw-bold">
+                        <i class="fa-solid fa-dumbbell me-2"></i>Welcome to Our Gym
+                    </h2>
+                    <p class="text-muted"><i class="fa-regular fa-clock me-1"></i><span id="currentDateTime"></span></p>
+                </div>
+            </div>
+
+            <!-- Main Statistics Cards -->
+<!--            <div class="row mb-4">-->
+<!--                <div class="col-xl-4 col-md-6 mb-3">-->
+<!--                    <div class="card stat-card h-100 border-0 shadow" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">-->
+<!--                        <div class="card-body text-white">-->
+<!--                            <div class="d-flex justify-content-between align-items-center">-->
+<!--                                <div>-->
+<!--                                    <h6 class="text-white-50 mb-1">Total Members</h6>-->
+<!--                                    <h3 class="mb-0 fw-bold" th:text="${totalMembers}">0</h3>-->
+<!--                                </div>-->
+<!--                                <div class="icon-circle bg-white bg-opacity-25 rounded-circle p-3">-->
+<!--                                    <i class="fa-solid fa-users fa-2x text-white"></i>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="col-xl-4 col-md-6 mb-3">-->
+<!--                    <div class="card stat-card h-100 border-0 shadow" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">-->
+<!--                        <div class="card-body text-white">-->
+<!--                            <div class="d-flex justify-content-between align-items-center">-->
+<!--                                <div>-->
+<!--                                    <h6 class="text-white-50 mb-1">Total Employees</h6>-->
+<!--                                    <h3 class="mb-0 fw-bold" th:text="${totalEmployees}">0</h3>-->
+<!--                                </div>-->
+<!--                                <div class="icon-circle bg-white bg-opacity-25 rounded-circle p-3">-->
+<!--                                    <i class="fa-solid fa-user-tie fa-2x text-white"></i>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                <div class="col-xl-4 col-md-6 mb-3">-->
+<!--                    <div class="card stat-card h-100 border-0 shadow" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">-->
+<!--                        <div class="card-body text-white">-->
+<!--                            <div class="d-flex justify-content-between align-items-center">-->
+<!--                                <div>-->
+<!--                                    <h6 class="text-white-50 mb-1">Total Memberships</h6>-->
+<!--                                    <h3 class="mb-0 fw-bold" th:text="${totalMemberships}">0</h3>-->
+<!--                                </div>-->
+<!--                                <div class="icon-circle bg-white bg-opacity-25 rounded-circle p-3">-->
+<!--                                    <i class="fa-solid fa-users-rectangle fa-2x text-white"></i>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--        </div>-->
+<!--    </div>-->
+
+            <div class="row mt-3">
+
+                <div class="col-md-3">
+                    <div class="card p-3 text-white bg-success">
+                        Active Members
+                        <h3 id="activeCount">0</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card p-3 text-white bg-danger">
+                        Inactive Members
+                        <h3 id="inactiveCount">0</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card p-3 text-white bg-warning">
+                        New Members
+                        <h3 id="newCount">0</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card p-3 text-white bg-info">
+                        Joined This Month
+                        <h3 id="monthCount">0</h3>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row mt-4">
+
+                <div class="col-md-6">
+                    <canvas id="barChart"></canvas>
+                </div>
+
+                <div class="col-md-6">
+                    <canvas id="pieChart"></canvas>
+                </div>
+
+            </div>
+    <div th:replace="footer :: footerFragment"></div>
+
+            <script src="/projectResources/jQuery-4.0.0.min.js"></script>
+            <script src="/js/Dashboard.js"></script>
+    <script>
+        // Set current date and time with live update
+        function updateDateTime() {
+            document.getElementById('currentDateTime').textContent = new Date().toLocaleString('en-US', {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+                hour: '2-digit', minute: '2-digit', second: '2-digit'
+            });
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+    </script>
+
+    <style>
+        .stat-card { transition: transform 0.3s ease, box-shadow 0.3s ease; border-radius: 15px; }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important; }
+        .icon-circle { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; }
+        .card { border-radius: 15px; }
+        .card-header { border-radius: 15px 15px 0 0 !important; }
+    </style>
+</body>
+</html>

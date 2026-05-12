@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="header :: headerFragment">
+    <title>Gym Registration</title>
+</head>
+
+<body>
+
+<nav th:replace="navbar :: navbarFragment"></nav>
+<div th:replace="navbar :: sidebarFragment"></div>
+
+<div class="main-content">
+    <div class="container-fluid">
+
+        <!-- HEADER -->
+
+        <div class="row mt-1">
+            <div class="card-header title">
+                <div class="row">
+                    <div class="col text-start">
+                        <h3><i class="fa-solid fa-user-plus"></i> GYM REGISTRATION</h3>
+                    </div>
+                    <div class="col text-end">
+                        <button class="btn btn-primary"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalGymReg"
+                                onclick="refreshGymRegForm()">
+                            <i class="fa-solid fa-plus"></i> Add New
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL -->
+
+        <div class="modal" id="modalGymReg">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h3 class="modal-title">GYM REGISTRATION</h3>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <form id="formGymReg" onsubmit="return false;">
+
+                            <!-- MEMBER SELECT -->
+                            <label class="form-label">Member Name <span
+                                    class="text-danger">*</span></label>
+                            <select id="regMember" class="form-control  mt-2"></select>
+
+                            <!-- MEMBER CARD -->
+
+                            <div id="memberCard" class="card mt-3 p-3 d-none">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <img id="memberImage" class="img-fluid rounded" style="max-height:120px;">
+                                    </div>
+                                    <div class="col-md-9">
+                                        <h5 id="memberName"></h5>
+                                        <p>ID: <span id="memberId"></span></p>
+                                        <p>Phone: <span id="memberPhone"></span></p>
+                                        <p>Email: <span id="memberEmail"></span></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <!-- MEMBERSHIP -->
+                            <div class="row mt-2">
+                                <div class="col-md-6">
+                            <label class="form-label">Membership <span
+                                    class="text-danger">*</span></label>
+                            <select id="regMembership" class="form-control  mt-2"></select>
+                                </div>
+                            <div class="col-md-6">
+                            <label class="form-label">Membership Fee <span
+                                    class="text-danger">*</span></label>
+                            <input id="regFee" type="number" class="form-control mt-2" placeholder="Membership Fee">
+                            </div>
+                            </div>
+                            <!-- TRAINER -->
+                            <div class="row mt-2">
+                            <div class="form-check col-md-6">
+                                <label class="form-check-label">With Trainer :</label>
+                                <input type="checkbox" id="withTrainer" class="form-check-input">
+
+                            </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Trainer <span
+                                            class="text-danger">*</span></label>
+                                    <select id="trainerSelect" class="form-control  mt-2 d-none"></select>
+                                </div>
+
+                                </div>
+                            <!-- DATES -->
+                            <div class="row mt-2">
+                                <div class="col-md-6">
+                                    <label class="form-label">Start Date <span
+                                            class="text-danger">*</span></label>
+                                    <input id="startDate" type="date" class="form-control mt-2">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">End Date <span
+                                            class="text-danger">*</span></label>
+                                    <input id="endDate" type="date" class="form-control mt-2" readonly>
+                                </div>
+                            </div>
+
+
+                            <!-- STATUS -->
+                            <div class="row mt-2">
+                                <div class="col-md-6">
+                                    <label class="form-label">Status <span
+                                            class="text-danger">*</span></label>
+                                    <select id="regStatus" class="form-select mt-2">
+                                        <option value="PENDING">Pending</option>
+                                        <option value="ACTIVE">Active</option>
+                                        <option value="INACTIVE">Inactive</option>
+                                    </select>
+                                </div>
+                            </div>
+
+
+                            <!-- BUTTONS -->
+
+                            <div class="mt-3 text-end">
+                                <button class="btn btn-outline-info" onclick="buttonGymRegClear()">Clear</button>
+                                <button id="btnRegUpdate" class="btn btn-outline-primary" onclick="buttonGymRegUpdate()">Update</button>
+                                <button id="btnRegSubmit" class="btn btn-outline-success" onclick="buttonGymRegSubmit()">Submit</button>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="row m-2">
+            <table class="table table-hover table-sm">
+                <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Member</th>
+                    <th>Membership</th>
+                    <th>Fee</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody id="tableBodyGymReg"></tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<div th:replace="footer :: footerFragment"></div>
+
+<script src="/js/gymregistration.js"></script>
+
+</body>
+</html>

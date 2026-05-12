@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="header :: headerFragment">
+    <title> Our Gym | Class Master </title>
+</head>
+
+<body>
+
+<nav th:replace="navbar :: navbarFragment"></nav>
+<div th:replace="navbar :: sidebarFragment"></div>
+
+<div class="main-content">
+    <div class="container-fluid">
+
+        <!-- HEADER -->
+        <div class="row mt-1">
+            <div class="card-header title">
+
+                <div class="row">
+
+                    <div class="col text-start">
+                        <h3>
+                            <i class="fa-solid fa-layer-group"></i>
+                            CLASS MASTER MANAGEMENT
+                        </h3>
+                    </div>
+
+                    <div class="col text-end">
+
+                        <button class="btn btn-primary me-1"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalClassMasterForm"
+                                onclick="refreshClassMasterForm()">
+
+                            <i class="fa-solid fa-plus"></i>
+                            Add New
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MODAL -->
+        <div class="modal" id="modalClassMasterForm">
+
+            <div class="modal-dialog modal-lg">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h3 class="modal-title">
+                            ADD NEW CLASS
+                        </h3>
+
+                        <button class="btn-close"
+                                data-bs-dismiss="modal"></button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <form id="formClassMaster"
+                              onsubmit="return false;">
+
+                            <div class="row mt-1">
+
+                                <div class="col text-end fw-bold">
+                                    <p>Required<span class="text-danger">*</span></p>
+                                </div>
+
+                            </div>
+
+                            <!-- CLASS DETAILS -->
+                            <div class="card-header">
+
+                                <div class="row">
+
+                                    <h3 class="card-title fw-bold fw-light">CLASS DETAILS</h3>
+
+                                </div>
+
+                            </div>
+
+                            <div class="card-body">
+
+                                <div class="row mt-2">
+
+                                    <div class="col-md-6">
+
+                                        <label>Class Type *</label>
+
+                                        <input id="classType"
+                                               class="form-control">
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label>Session *</label>
+
+                                        <select id="classSession"
+                                                class="form-select">
+
+                                            <option value="" selected disabled>
+                                                Select Session
+                                            </option>
+
+                                            <option value="Morning">
+                                                Morning
+                                            </option>
+
+                                            <option value="Evening">
+                                                Evening
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="row mt-2">
+
+                                    <div class="col-md-6">
+
+                                        <label>Generated Name *</label>
+
+                                        <input id="generatedName"
+                                               class="form-control"
+                                               readonly>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label>Status *</label>
+
+                                        <select id="classStatus"
+                                                class="form-select">
+
+                                            <option value="ACTIVE" selected>
+                                                ACTIVE
+                                            </option>
+
+                                            <option value="INACTIVE">
+                                                INACTIVE
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- BUTTONS -->
+                            <div class="row m-2 text-end">
+
+                                <div class="col-2">
+
+                                    <button class="btn btn-outline-info fw-bold"
+                                            onclick="buttonClassMasterClear()">
+
+                                        Clear
+
+                                    </button>
+
+                                </div>
+
+                                <div id="divButtonClassMasterUpdate"
+                                     class="col-1">
+
+                                    <button class="btn btn-outline-primary fw-bold"
+                                            onclick="buttonClassMasterUpdate()">
+
+                                        Update
+
+                                    </button>
+
+                                </div>
+
+                                <div id="divButtonClassMasterSubmit"
+                                     class="col-1">
+
+                                    <button class="btn btn-outline-success fw-bold"
+                                            onclick="buttonClassMasterSubmit()">
+
+                                        Submit
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="row m-2">
+
+            <div class="col-12">
+
+                <div class="card">
+
+                    <div class="card-body">
+
+                        <table class="table table-hover table-sm">
+
+                            <thead class="table-light">
+
+                            <tr>
+
+                                <th>#</th>
+                                <th>Class Type</th>
+                                <th>Session</th>
+                                <th>Generated Name</th>
+                                <th>Status</th>
+                                <th></th>
+
+                            </tr>
+
+                            </thead>
+
+                            <tbody id="tableBodyClassMaster"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<div th:replace="footer :: footerFragment"></div>
+
+<script src="/js/classmaster.js"></script>
+
+</body>
+</html>

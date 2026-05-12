@@ -1,0 +1,173 @@
+
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="header :: headerFragment">
+    <title> Our Gym | Member </title>
+</head>
+
+<body>
+<nav th:replace="navbar :: navbarFragment"></nav>
+<div th:replace="navbar :: sidebarFragment"></div>
+
+<div class="main-content">
+    <div class="container-fluid">
+
+        <!-- HEADER -->
+        <div class="row mt-1">
+            <div class="card-header title">
+                <div class="row">
+                    <div class="col text-start">
+                        <h3><i class="fa-solid fa-users"></i> MEMBER MANAGEMENT</h3>
+                    </div>
+                    <div class="col text-end">
+                        <button class="btn btn-primary me-1"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalMemberForm"
+                                onclick="refreshMemberForm()">
+                            <i class="fa-solid fa-plus"></i> Add New
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL FORM -->
+        <div class="modal" id="modalMemberForm">
+            <div class="modal-dialog modal-lg ">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h3 class="modal-title"> ADD NEW MEMBER </h3>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <form id="formMember" onsubmit="return false;">
+
+                            <div class="row mt-1">
+                                <div class="col text-end fw-bold">
+                                    <p>Required <span class="text-danger">*</span></p>
+                                </div>
+                            </div>
+
+                            <!-- PERSONAL -->
+                            <div class="card-header">
+                                <div class="row ">
+                                    <h3 class="card-title fw-bold fw-light"> PERSONAL </h3>
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+
+                                <div class="row mt-2">
+                                    <div class="col-md-6">
+                                        <label>First Name *</label>
+                                        <input id="memberFirstName" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label>Last Name *</label>
+                                        <input id="memberLastName" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-md-6">
+                                        <label>NIC *</label>
+                                        <input id="memberNic" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label>Mobile *</label>
+                                        <input id="memberMobile" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="row mt-6">
+                                    <div class="col-md-6">
+                                        <label>Email</label>
+                                        <input id="memberEmail" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label>Address</label>
+                                        <input id="memberAddress" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-md-6">
+                                        <label>Status *</label>
+                                        <select id="memberStatus" class="form-select">
+                                            <option value="NEW" selected>New</option>
+                                            <option value="ACTIVE">Active</option>
+                                            <option value="INACTIVE">Inactive</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- BUTTONS -->
+                            <div class="row m-2 text-end">
+
+                                <div class="col-2">
+                                    <button class="btn btn-outline-info fw-bold text-end"
+                                            onclick="buttonMemberClear()">Clear</button>
+                                </div>
+
+                                <div id="divButtonMemberUpdate" class="col-1">
+                                    <button class="btn btn-outline-primary fw-bold"
+                                            onclick="buttonMemberUpdate()">Update</button>
+                                </div>
+
+                                <div id="divButtonMemberSubmit" class="col-1">
+                                    <button class="btn btn-outline-success fw-bold text-end"
+                                            onclick="buttonMemberSubmit()">Submit</button>
+                                </div>
+
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="row m-2">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table table-hover table-sm">
+                            <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Member ID</th>
+                                <th>Name</th>
+                                <th>NIC</th>
+                                <th>Mobile</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody id="tableBodyMember"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div th:replace="footer :: footerFragment"></div>
+
+
+
+<script src="/js/member.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="header :: headerFragment">
+    <title>Our Gym | Membership</title>
+</head>
+
+<body>
+
+<nav th:replace="navbar :: navbarFragment"></nav>
+<div th:replace="navbar :: sidebarFragment"></div>
+
+<div class="main-content">
+    <div class="container-fluid">
+
+        <!-- HEADER -->
+        <div class="row mt-1">
+            <div class="card-header title">
+                <div class="row">
+                    <div class="col text-start">
+                        <h3><i class="fa-solid fa-id-card"></i>  MEMBERSHIP MANAGEMENT</h3>
+                    </div>
+                    <div class="col text-end">
+
+                        <!-- FIXED BUTTONS -->
+                        <button class="btn btn-primary me-1"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalMembershipForm"
+                                onclick="setMembershipType('gym')">
+                            <i class="fa-solid fa-plus"></i>Add Gym
+                        </button>
+
+                        <button class="btn btn-primary me-1"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalMembershipForm"
+                                onclick="setMembershipType('class')">
+                            <i class="fa-solid fa-plus"></i>Add Class
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL -->
+        <div class="modal" id="modalMembershipForm">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h3 class="modal-title"> ADD NEW MEMBERSHIP </h3>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <form id="formMembership" onsubmit="return false;">
+
+                            <div class="row mt-1">
+                                <div class="col text-end fw-bold">
+                                    Required <span class="text-danger">*</span>
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+
+                                <div class="row mt-2">
+                                    <div class="col-md-6">
+                                        <label>Name *</label>
+                                        <input id="membershipName" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label>Duration *</label>
+                                        <input id="membershipDuration" type="number" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="row mt-2">
+                                    <div class="col-md-6">
+                                        <label>Price (LKR)</label>
+                                        <input id="membershipPrice" type="number" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label>Status *</label>
+                                        <select id="membershipStatus" class="form-select">
+                                            <option value="true" selected>Active</option>
+                                            <option value="false">Inactive</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-2">
+                                    <div class="col-12">
+                                        <label>Description</label>
+                                        <textarea id="membershipDescription" class="form-control"></textarea>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- BUTTONS -->
+                            <div class="row mt-3 text-end">
+
+                                <div class="col-2">
+                                    <button class="btn btn-outline-info"
+                                            onclick="buttonMembershipClear()">Clear</button>
+                                </div>
+
+                                <div id="divButtonMembershipUpdate" class="col-2">
+                                    <button class="btn btn-outline-primary"
+                                            onclick="buttonMembershipUpdate()">Update</button>
+                                </div>
+
+                                <div id="divButtonMembershipSubmit" class="col-2">
+                                    <button class="btn btn-outline-success"
+                                            onclick="buttonMembershipSubmit()">Submit</button>
+                                </div>
+
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- GYM TABLE -->
+        <div class="row m-2">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>GYM MEMBERSHIPS</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-hover table-sm">
+                            <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Duration</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody id="tableBodyGymMembership"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CLASS TABLE -->
+        <div class="row m-2">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>CLASS PACKAGES</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-hover table-sm">
+                            <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Duration</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody id="tableBodyClassMembership"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div th:replace="footer :: footerFragment"></div>
+
+<script src="/js/gymmembership.js"></script>
+
+</body>
+</html>
+
